@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O País do Tinglado — Proxecto BULD</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       VARIABLES E ESTILOS BASE
+       ========================================== */
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #000000;
+      --accent-color: #555555;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-serif);
+      line-height: 1.8;
+      font-size: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================
+       ESTRUTURA DE PERGAMIÑO CONTINUO (.page-wrapper)
+       ========================================== */
+    .page-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 20px 20px;
+      position: relative;
+    }
+
+    header.doc-header {
+      border-bottom: 2px solid var(--text-color);
+      padding-bottom: 20px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .meta-sub {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-color);
+      margin-bottom: 10px;
+    }
+
+    h1.doc-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .meta-author {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent-color);
+    }
+
+    /* ==========================================
+       CONTIDO NARRATIVO E BLOQUES DE TEXTO
+       ========================================== */
+    .content-body p {
+      margin-bottom: 24px;
+      text-align: justify;
+      text-justify: inter-word;
+    }
+
+    .content-body p::first-letter {
+      font-size: 3.2rem;
+      float: left;
+      line-height: 0.8;
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    .content-body p + p::first-letter {
+      font-size: inherit;
+      float: none;
+      line-height: inherit;
+      margin-right: 0;
+      font-weight: inherit;
+    }
+
+    /* ==========================================
+       GALERÍA E IMAXES CON MARCA DE AUGA
+       ========================================== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin: 40px 0;
+    }
+
+    .photo-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: #f4f4f4;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-wrapper img:hover {
+      opacity: 0.92;
+    }
+
+    .watermark {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 4px 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================
+       SECCIÓN TÉCNICA, BOTÓN PDF E FOOTER
+       ========================================== */
+    .tech-section {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid #eee;
+    }
+
+    .tech-section h3 {
+      font-family: var(--font-sans);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .tech-section p {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .btn-pdf-container {
+      margin-top: 25px;
+      margin-bottom: 30px;
+    }
+
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-pdf:hover {
+      background-color: #333333;
+      transform: translateY(-2px);
+    }
+
+    footer.doc-footer {
+      width: 100%;
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+      margin-top: 20px;
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 1px;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    footer.doc-footer a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer.doc-footer a:hover {
+      color: #000;
+    }
+
+    /* ==========================================
+       VISOR INTERACTIVO (LIGHTBOX OVERLAY)
+       ========================================== */
+    .viewer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.93);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      padding: 20px;
+    }
+
+    .viewer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .viewer-container {
+      position: relative;
+      max-width: 80vw;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewer-overlay img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+      user-select: none;
+    }
+
+    .viewer-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      color: #ffffff;
+      font-size: 2rem;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .viewer-close:hover {
+      opacity: 1;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: none;
+      font-size: 1.6rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      user-select: none;
+      z-index: 10000;
+      line-height: 1;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.4);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .nav-prev { left: -25px; }
+    .nav-next { right: -25px; }
+
+    .viewer-counter {
+      margin-top: 15px;
+      color: #aaaaaa;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+    }
+
+    @media (max-width: 768px) {
+      .viewer-container { max-width: 90vw; }
+      .nav-btn { width: 40px; height: 40px; font-size: 1.3rem; }
+      .nav-prev { left: -10px; }
+      .nav-next { right: -10px; }
+      .viewer-close { top: -35px; right: 0; }
+    }
+
+    /* ==========================================
+       CONFIGURACIÓN DE PAXINACIÓN PDF E IMPRESIÓN
+       ========================================== */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 15mm 15mm 15mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Lato', sans-serif;
+        font-size: 8pt;
+        color: #888888;
+      }
+    }
+
+    @media print {
+      html, body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+
+      .page-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .viewer-overlay,
+      .btn-pdf-container {
+        display: none !important;
+        height: 0 !important;
+        width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        visibility: hidden !important;
+      }
+
+      .print-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .photo-grid {
+        margin: 15px 0;
+        gap: 15px;
+      }
+
+      .photo-wrapper {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .content-body, .tech-section, footer.doc-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      h1.doc-title, header.doc-header {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      p {
+        orphans: 3;
+        widows: 3;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page-wrapper">
+    
+    <header class="doc-header">
+      <div class="meta-sub">Proxecto BULD</div>
+      <h1 class="doc-title">O País do Tinglado</h1>
+      <div class="meta-author">Unha alegoría urbana &mdash; Fotografía: Daniel Remeseiro</div>
+    </header>
+
+    <div class="photo-grid">
+      <figure class="photo-wrapper">
+        <img src="portada.jpg" alt="Portada - Maia no País do Tinglado" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+    </div>
+
+    <article class="content-body">
+      <p>Hai lugares onde cruzar o umbral equivale a caer suavemente pola tobeira dun coello, deixando atrás o ruído prosaico da rúa para ingresar na xeografía inventada. Iso é o café O Tinglado: non e un mero establecemento onde se despacha café e bolería recen feita, senón o reducto perfecto que habitan Maia e N. Leston. Maia garda na mirada esa curiosidade insaciable das Alicias que se negan a crecer nun mundo demasiado previsible, mentres que N. Leston encarna ao mítico Coello Branco: sempre ataviado coa urxencia aristocrática do tempo, axustándose a solapa e murmurando que a vida é un reloxo de area que se derrama implacable entre os dedos.</p>
+
+      <p>Sentarse á mesa do Tinglado non é tomar unha bebida, senón subscribir unha tregua coa présa. Alí a conversa con N. Leston adquire o ton irónico do <strong>"Aquel..."</strong>: fálase de reis destronados, de loucos do té que arranxan o mundo entre culleres de metal e da Raiña de Corazóns que axexa tras calquera burocracia cotiá. Entre o aroma a café recén torrado e as sombras longas da tarde, Maia observa o carrusel de parroquian@s como quen contempla unha baralla de cartas no aire, lembrando que o verdadeiro luxo contemporáneo non consiste en correr cara a ningures, senón en pararse a escoitar unha historia absurda pero infinitamente bela.</p>
+    </article>
+
+    <div class="photo-grid print-page-break">
+      <figure class="photo-wrapper">
+        <img src="image1.jpg" alt="N. Leston como o Coello Vermello" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+
+      <figure class="photo-wrapper">
+        <img src="image2.jpg" alt="O baile dos parroquianos" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+
+      <figure class="photo-wrapper">
+        <img src="image3.jpg" alt="O remuiño do tempo" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+
+      <figure class="photo-wrapper">
+        <img src="image4.jpg" alt="Transición no País do Tinglado" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+
+      <figure class="photo-wrapper">
+        <img src="image5.jpg" alt="Maia e a baralla de corazóns" class="interactive-img">
+        <div class="watermark">&copy; Daniel Remeseiro</div>
+      </figure>
+    </div>
+
+    <section class="tech-section">
+		<p style="font-size: 0.9rem; color: #000000; font-weight: 600; font-style: italic; margin-bottom: 1em;">
+       Nota: As imaxes están tomadas dun dos libros do Tinglado.
+       </p>
+      <h3>Técnica BULD</h3>
+      <p>
+        Fotografía dixital de longa exposición (ICM).<br>
+        <strong>SONY ILCE-6000 | MODO BULB (Obturador en modo B)</strong>
+      </p>
+
+      <div class="btn-pdf-container">
+        <button class="btn-pdf" onclick="window.print()">Xerar PDF</button>
+      </div>
+      
+      <footer class="doc-footer">
+        <div>
+          <a href="mailto:dremeseiro@gmail.com">dremeseiro@gmail.com</a> | 
+          <a href="https://wa.me/34600000000" target="_blank">WhatsApp</a> | 
+          <a href="https://www.danielremeseiro.es" target="_blank">www.danielremeseiro.es</a><br>
+          © Daniel Remeseiro · PROXECTO BULD - O País do Tinglado · <br>
+          A Coruña Xullo 2026.
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <div class="viewer-overlay" id="viewerOverlay">
+    <div class="viewer-container">
+      <span class="viewer-close" id="viewerClose">&times;</span>
+      
+      <button class="nav-btn nav-prev" id="navPrev" title="Anterior">&#10094;</button>
+      <img src="" alt="Vista ampliada" id="viewerImg">
+      <button class="nav-btn nav-next" id="navNext" title="Siguiente">&#10095;</button>
+      
+      <div class="viewer-counter" id="viewerCounter">1 / 6</div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const overlay = document.getElementById('viewerOverlay');
+      const viewerImg = document.getElementById('viewerImg');
+      const closeBtn = document.getElementById('viewerClose');
+      const prevBtn = document.getElementById('navPrev');
+      const nextBtn = document.getElementById('navNext');
+      const counter = document.getElementById('viewerCounter');
+      const interactiveImages = Array.from(document.querySelectorAll('.interactive-img'));
+
+      let currentIndex = 0;
+
+      const updateViewer = (index) => {
+        currentIndex = index;
+        const currentImg = interactiveImages[currentIndex];
+        viewerImg.src = currentImg.src;
+        viewerImg.alt = currentImg.alt;
+        counter.textContent = `${currentIndex + 1} / ${interactiveImages.length}`;
+      };
+
+      interactiveImages.forEach((img, index) => {
+        img.addEventListener('click', () => {
+          updateViewer(index);
+          overlay.classList.add('active');
+        });
+      });
+
+      const showPrev = () => {
+        const newIndex = (currentIndex - 1 + interactiveImages.length) % interactiveImages.length;
+        updateViewer(newIndex);
+      };
+
+      const showNext = () => {
+        const newIndex = (currentIndex + 1) % interactiveImages.length;
+        updateViewer(newIndex);
+      };
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showPrev();
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showNext();
+      });
+
+      const closeViewer = () => {
+        overlay.classList.remove('active');
+        viewerImg.src = '';
+      };
+
+      closeBtn.addEventListener('click', closeViewer);
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) {
+          closeViewer();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!overlay.classList.contains('active')) return;
+
+        if (e.key === 'Escape') {
+          closeViewer();
+        } else if (e.key === 'ArrowLeft') {
+          showPrev();
+        } else if (e.key === 'ArrowRight') {
+          showNext();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
